@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>New Year Messages 2027</title>
+
+  <!-- CSS: how the page looks -->
+  <style>
+    body {
+      margin: 0;
+      padding: 20px;
+      min-height: 100vh;
+      background: linear-gradient(#0b1430, #223560, #6b4a6e);
+      color: white;
+      font-family: serif;
+      text-align: center;
+    }
+
+    /* The red sun */
+    .sun {
+      width: 120px;
+      height: 120px;
+      margin: 20px auto 0;
+      border-radius: 50%;          /* makes a circle */
+      background: #c0392f;
+      box-shadow: 0 0 50px #e8604c;
+      font-size: 28px;
+      line-height: 100px;
+    }
+
+    /* Mount Fuji */
+    .fuji {
+      position: relative;
+      width: 100%;
+      max-width: 450px;
+      height: 90px;
+      margin: -40px auto 0;
+      background: linear-gradient(white 30%, #3b4f80 30%);
+      clip-path: polygon(0 100%, 40% 0, 60% 0, 100% 100%);
+    }
+
+    h1 {
+      color: #f1dca7;
+    }
+
+    button {
+      margin: 5px;
+      padding: 12px 24px;
+      border: 1px solid #cdb06a;   /* gold line */
+      border-radius: 12px;
+      background: transparent;
+      color: white;
+      font-size: 17px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: white;
+      color: #1c2438;
+    }
+
+    /* The letter */
+    #letter {
+      max-width: 450px;
+      margin: 30px auto;
+      padding: 25px;
+      background: #fbfaf6;
+      color: #1c2438;
+      border: 3px double #cdb06a;
+      box-shadow: 0 20px 40px black;
+    }
+
+    input {
+      padding: 10px;
+      font-size: 17px;
+      text-align: center;
+    }
+
+    #open {
+      background: #a92f35;
+      color: white;
+    }
+
+    #message {
+      white-space: pre-line;       /* shows new lines */
+      font-size: 19px;
+      line-height: 2;
+    }
+  </style>
+</head>
+
+<!-- HTML: what is on the page -->
+<body>
+  <button onclick="changeLanguage('ja')">日本語</button>
+  <button onclick="changeLanguage('en')">English</button>
+
+  <div class="sun">2027</div>
+  <div class="fuji"></div>
+
+  <h1 id="title">新年のメッセージ</h1>
+
+  <button onclick="chooseName('Deep')">Deep</button>
+  <button onclick="chooseName('Arean')">Arean</button>
+  <button onclick="chooseName('Jeff')">Jeff</button>
+  <button onclick="chooseName('Kouki')">Kouki</button>
+  <button onclick="chooseName('Himari')">Himari</button>
+  <button onclick="chooseName('Kuppi')">Kuppi</button>
+  <button onclick="chooseName('Mii')">Mii</button>
+
+  <div id="letter">
+    <h2 id="friend">名前を選んでね / Tap your name</h2>
+    <input type="password" id="code" placeholder="コード / Code">
+    <button id="open" onclick="openMessage()">開く / Open</button>
+    <p id="message"></p>
+  </div>
+
+  <!-- JavaScript: what the page does -->
+  <script>
+    var japanese = {
+      Deep: "Deep、mero bhai！あけおめ！🎉\nうるさいし、面倒くさいし、人懐っこすぎるのに、なぜか兄弟になっちゃったな。\nいい話も悪い話も、くだらない話も聞いてくれてありがと。\n母ちゃんは違うけど、バカのレベルは同じ。\n2027年に何があっても、俺は味方だから。だから飯おごれ、アホ。❤️",
+      Arean: "Arean、このアホ！あけおめ！🔥\n今年もお前のくだらない話で爆笑する一年になりそうだな。\nこんなに言い合えるの、俺らくらいだろ。\nそのままのノリでいてくれ。でも2027年は、ちょっとだけ賢くなれよ。ちょっとだけな。😂",
+      Jeff: "Jeff！あけおめ！😄\nいつも笑わせてくれてありがと。お互いろくでもないことばっかり教え合ったよな。\n先生には絶対見せられないやつ。\n2027年も元気で、いいことがたくさんありますように！",
+      Kouki: "Kouki！あけおめ！🎉\n一応先輩なのに、完全にタメ口でごめん。もう手遅れだけどな。😂\n悪いことをいっぱい教えてるのに、全然返してこないよな。ピュアすぎ！生徒失格！\nいつもいろいろ教えてくれて、俺に付き合ってくれてありがと。\nそのままピュアでいてほしいけど…2027年は一回くらい言い返してこい。一回だけ！❤️",
+      Himari: "Himari！あけおめ〜！🌸\n俺、話すのあんまうまくないけどさ（笑）\nHimariがいるとやっぱ楽しいわ。\nいつも仲良くしてくれてありがと！\n2027年、めっちゃいい年になるといいな。元気で、おいしいものいっぱい食べて、たくさん笑ってね。\n頑張ってることがうまくいって、ラッキーな日がいっぱいありますように。\n嫌なことがあっても、すぐどっか行きますように。\n今年はもっと楽しくやろ！🎉😄",
+      Kuppi: "Kuppi！あけおめ〜！🎊\n最近全然遊べてないね！忙しそうだもんな。\n時間ある時、ELSCおいでよ。しゃべろ！\n2027年は、いいことと楽しいことがいっぱいありますように。忙しくても、ちゃんと休んで元気でね。\nじゃ、ELSCで！😄",
+      Mii: "Mii！あけおめ〜！🎉\nMiiは本当に話しやすくて、一緒にいるといつも楽しいよ。\nいつも笑わせてくれてありがと（変なこと教え合ったのもね笑）。\n2027年がいい年になりますように。体に気をつけて、楽しいことと幸運がいっぱいありますように。\n今年もたくさんしゃべって笑おうね！😄"
+    };
+
+    var english = {
+      Deep: "Deep, mero bhai! Happy New Year! 🎉\nYou're annoying, loud and way too friendly, and somehow I still chose you as my brother.\nThanks for hearing my good news, my bad news and all my nonsense.\nDifferent mothers, same level of stupid.\nWhatever 2027 throws at us, I've got your back. Now buy me food, idiot. ❤️",
+      Arean: "Arean, you idiot! Happy New Year! 🔥\nAnother year of you talking rubbish, and me laughing at it like it's comedy.\nNobody roasts like us, and nobody else would survive it.\nStay crazy, stay close, and please get a little smarter in 2027. Just a little. 😂",
+      Jeff: "Jeff! Happy New Year! 😄\nThanks for all the laughs and for the terrible things we've taught each other.\nOur teachers would not be proud.\nHope 2027 treats you well, with good health, good luck and lots of fun.",
+      Kouki: "Kouki! Happy New Year! 🎉\nYou're supposed to be my senior, but here I am talking to you like we're the same age. Too late to fix that now. 😂\nI've tried so hard to teach you bad things, and you just sit there being innocent. What a terrible student!\nThanks for teaching me stuff and putting up with me.\nStay as pure as you are... or say one bad word back to me in 2027. Just one! ❤️",
+      Himari: "Himari! Happy New Year! 🌸\nI'm kinda bad at talking, you know that, lol.\nBut it's always fun when you're around.\nThanks for hanging out with me!\nHope 2027's super good to you. Stay healthy, eat lots of yummy food and laugh a ton.\nI hope the stuff you're working hard on goes well, and you get loads of lucky days.\nIf anything sucks, I hope it's over fast.\nLet's have even more fun this year! 🎉😄",
+      Kuppi: "Kuppi! Happy New Year! 🎊\nLong time no hangout! I know you've been super busy.\nCome by the ELSC when you're free, and let's talk!\nHope 2027 goes easy on you. Stay healthy, get some rest, and have lots of fun and good luck.\nSee you there! 😄",
+      Mii: "Mii! Happy New Year! 🎉\nYou're so easy to talk to, and it's always fun with you.\nThanks for all the laughs (and for the bad stuff we've taught each other, lol).\nHope 2027 goes great for you. Stay healthy, take care, and have lots of fun and good luck.\nLet's keep talking and laughing this year too! 😄"
+    };
+    var language = "ja";   // Japanese comes first
+    var name = "";         // chosen friend
+    var isOpen = false;    // is the letter open?
+
+    function chooseName(newName) {
+      name = newName;
+      isOpen = false;
+      document.getElementById("friend").textContent = name;
+      document.getElementById("code").value = "";
+      document.getElementById("message").textContent = "";
+    }
+
+    function openMessage() {
+      var typed = document.getElementById("code").value.toLowerCase();
+
+      // The code is the name in small letters + 27
+      if (name != "" && typed == name.toLowerCase() + "27") {
+        isOpen = true;
+        showMessage();
+      } else {
+        isOpen = false;
+        document.getElementById("message").textContent = "コードが違います / Wrong code";
+      }
+    }
+
+    function showMessage() {
+      if (language == "ja") {
+        document.getElementById("message").textContent = japanese[name];
+      } else {
+        document.getElementById("message").textContent = english[name];
+      }
+    }
+
+    function changeLanguage(newLanguage) {
+      language = newLanguage;
+
+      if (language == "ja") {
+        document.getElementById("title").textContent = "新年のメッセージ";
+      } else {
+        document.getElementById("title").textContent = "New Year Messages";
+      }
+
+      if (isOpen) {
+        showMessage();
+      }
+    }
+  </script>
+</body>
+</html>
